@@ -1,0 +1,16 @@
+# Claude Code
+.claude/
+
+# Other projects
+ochiai-kentei/
+pilates-studio/
+shinjuku-ramen-real/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build/Deploy artifacts
+.netlify/
+.next/
+node_modules/
