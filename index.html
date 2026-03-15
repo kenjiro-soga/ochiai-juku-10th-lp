@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>落合陽一塾 10th Anniversary</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;300;400;500;700;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -58,6 +60,7 @@
       justify-content: space-between;
       align-items: center;
       background: rgba(10,10,10,0.8);
+      -webkit-backdrop-filter: blur(20px);
       backdrop-filter: blur(20px);
       border-bottom: 1px solid rgba(255,255,255,0.05);
       transition: all 0.3s ease;
@@ -107,7 +110,7 @@
 
     .hero-bg {
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       background:
         radial-gradient(ellipse at 20% 50%, rgba(0,229,255,0.05) 0%, transparent 50%),
         radial-gradient(ellipse at 80% 20%, rgba(201,168,76,0.03) 0%, transparent 50%),
@@ -116,7 +119,7 @@
 
     canvas#particles {
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       opacity: 0.4;
     }
 
@@ -138,6 +141,7 @@
 
     .hero-title {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 72px;
       font-size: clamp(48px, 8vw, 120px);
       font-weight: 200;
       line-height: 1.05;
@@ -165,6 +169,7 @@
 
     .hero-subtitle {
       font-family: 'Noto Sans JP', sans-serif;
+      font-size: 20px;
       font-size: clamp(16px, 2.5vw, 28px);
       font-weight: 100;
       letter-spacing: 8px;
@@ -189,8 +194,8 @@
     .hero-scroll {
       position: absolute;
       bottom: 40px;
-      left: 50%;
-      transform: translateX(-50%);
+      left: 0;
+      right: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -240,6 +245,7 @@
 
     .section-title {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 42px;
       font-size: clamp(32px, 5vw, 60px);
       font-weight: 200;
       letter-spacing: -1px;
@@ -503,7 +509,7 @@
     .venue-btn::before {
       content: '';
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       background: linear-gradient(135deg, var(--accent-dim), transparent);
       opacity: 0;
       transition: opacity 0.4s ease;
@@ -556,7 +562,7 @@
 
     .venue-slide {
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       opacity: 0;
       transition: opacity 0.8s ease;
     }
@@ -761,7 +767,7 @@
 
     .cta-bg {
       position: absolute;
-      inset: 0;
+      top: 0; right: 0; bottom: 0; left: 0;
       background:
         radial-gradient(ellipse at 50% 50%, rgba(0,229,255,0.06) 0%, transparent 60%);
     }
@@ -770,6 +776,7 @@
 
     .cta-title {
       font-family: 'Space Grotesk', sans-serif;
+      font-size: 36px;
       font-size: clamp(28px, 4vw, 52px);
       font-weight: 200;
       margin-bottom: 20px;
@@ -825,6 +832,18 @@
 
     .cta-btn-secondary:hover {
       box-shadow: 0 0 40px rgba(201,168,76,0.3);
+    }
+
+    .cta-btn-disabled {
+      background: #333;
+      color: #777;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .cta-btn-disabled:hover {
+      box-shadow: none;
+      transform: none;
     }
 
     /* ===== FOOTER ===== */
@@ -955,6 +974,16 @@
       100% { transform: rotateY(-50deg) scaleX(0.3); }
     }
 
+    /* ===== REDUCED MOTION ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
     /* ===== HORIZONTAL LINE DECORATION ===== */
     .h-line {
       width: 100%;
@@ -1023,43 +1052,43 @@
     <div class="slider-container">
       <div class="slider-track" id="sliderTrack">
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://prd-lounge.imgix.net/upload/image/lounge_detail/48_49e09f0d-f6c1-4255-8127-9c146104857e.jpeg" alt="落合陽一塾 創設">
+          <img src="https://prd-lounge.imgix.net/upload/image/lounge_detail/48_49e09f0d-f6c1-4255-8127-9c146104857e.jpeg" alt="落合陽一塾 創設" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2016</div><div class="slide-caption">DMM オンラインサロン「落合陽一塾」創設</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://prd-lounge.imgix.net/upload/image/lounge_detail/48_ce74d9be-e230-4f25-85b4-42e8bc1d132b.jpeg" alt="講義風景">
+          <img src="https://prd-lounge.imgix.net/upload/image/lounge_detail/48_ce74d9be-e230-4f25-85b4-42e8bc1d132b.jpeg" alt="講義風景" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2017</div><div class="slide-caption">筑波大学准教授就任・サロン拡大期</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/production/uploads/images/28617228/fd631b0b368d0496f1e5fced94393b01.jpeg" alt="蝶のインスタレーション">
+          <img src="https://assets.st-note.com/production/uploads/images/28617228/fd631b0b368d0496f1e5fced94393b01.jpeg" alt="蝶のインスタレーション" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2018</div><div class="slide-caption">蝶のインスタレーション・メディアアート展開</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://pixiedusttech.com/news/news_20190703/soundhug_kv_web.jpg" alt="SOUND HUG">
+          <img src="https://pixiedusttech.com/news/news_20190703/soundhug_kv_web.jpg" alt="SOUND HUG" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2019</div><div class="slide-caption">SOUND HUG — Cannes Lions 受賞プロジェクト</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/production/uploads/images/34101714/7e017aefaba34f4ea10891bbe1dc09bc.png" alt="第一回カンファレンス">
+          <img src="https://assets.st-note.com/production/uploads/images/34101714/7e017aefaba34f4ea10891bbe1dc09bc.png" alt="第一回カンファレンス" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2020</div><div class="slide-caption">第一回落合陽一塾カンファレンス開催</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/production/uploads/images/65833809/9d57eb93fd66833bdcf33c025f5fa984.png" alt="オフ会復活">
+          <img src="https://assets.st-note.com/production/uploads/images/65833809/9d57eb93fd66833bdcf33c025f5fa984.png" alt="オフ会復活" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2021</div><div class="slide-caption">フィジカルなオフ会が復活</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/img/1650470277557-yDR1irfAzl.jpg" alt="Young Global Leaders 2022">
+          <img src="https://assets.st-note.com/img/1650470277557-yDR1irfAzl.jpg" alt="Young Global Leaders 2022" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2022</div><div class="slide-caption">世界経済フォーラム Young Global Leader 選出</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/img/1701409306583-V3j8BphLj0.jpg" alt="流行語大賞 生成AI">
+          <img src="https://assets.st-note.com/img/1701409306583-V3j8BphLj0.jpg" alt="流行語大賞 生成AI" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2023</div><div class="slide-caption">流行語大賞「生成AI」受賞</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://www.w0w.co.jp/filestore/0000000/0006525.jpg" alt="null² パビリオン全景">
+          <img src="https://www.w0w.co.jp/filestore/0000000/0006525.jpg" alt="null² パビリオン全景" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2025</div><div class="slide-caption">大阪万博 null² パビリオン公開</div></div>
         </div></div>
         <div class="slide"><div class="slide-img-wrap">
-          <img src="https://assets.st-note.com/production/uploads/images/165496228/ed9e002c9c27f18b80301c9191042756.png" alt="塾コミュニティ">
+          <img src="https://assets.st-note.com/production/uploads/images/165496228/ed9e002c9c27f18b80301c9191042756.png" alt="塾コミュニティ" loading="lazy" width="440" height="248">
           <div class="slide-overlay"><div class="slide-year">2026</div><div class="slide-caption">落合陽一塾 10th Anniversary</div></div>
         </div></div>
       </div>
@@ -1260,9 +1289,9 @@
         <a href="#" class="cta-btn cta-btn-primary">
           塾生申込 <span>&#8594;</span>
         </a>
-        <a href="#" class="cta-btn cta-btn-secondary">
-          OBOG申込 <span>&#8594;</span>
-        </a>
+        <span class="cta-btn cta-btn-disabled">
+          Coming Soon
+        </span>
       </div>
     </div>
   </section>
@@ -1332,21 +1361,20 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       particles.forEach(p => { p.update(); p.draw(); });
 
-      // Draw connections
+      // Draw connections (batched)
+      ctx.strokeStyle = 'rgba(0, 229, 255, 0.03)';
+      ctx.beginPath();
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 120) {
-            ctx.beginPath();
+          if (dx * dx + dy * dy < 14400) { // 120^2
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(0, 229, 255, ${0.06 * (1 - dist / 120)})`;
-            ctx.stroke();
           }
         }
       }
+      ctx.stroke();
       requestAnimationFrame(animateParticles);
     }
     animateParticles();
@@ -1511,6 +1539,7 @@
     }
 
     function spawnButterfly() {
+      if (butterflyPool.length >= 3) return; // Max 3 butterflies at once
       const now = Date.now();
       if (now - lastButterflyTime < 3000) return; // Min 3s between butterflies
       lastButterflyTime = now;
